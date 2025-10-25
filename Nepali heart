@@ -1,0 +1,430 @@
+import React, { useState } from 'react';
+import { Heart, User, MapPin, Calendar, Sparkles, Search, Filter, Star, MessageCircle, CheckCircle, Mail, Phone, Map } from 'lucide-react';
+
+const App = () => {
+  const [activeTab, setActiveTab] = useState('discover');
+  const [searchQuery, setSearchQuery] = useState('');
+  const [selectedFilters, setSelectedFilters] = useState({
+    age: '',
+    location: '',
+    interests: []
+  });
+
+  // All 77 districts of Nepal
+  const allDistricts = [
+    "Achham", "Arghakhanchi", "Baglung", "Baitadi", "Bajhang", "Bajura", "Banke", "Bara", 
+    "Bardiya", "Bhaktapur", "Bhojpur", "Chitwan", "Dadeldhura", "Dailekh", "Dang", "Darchula", 
+    "Dhading", "Dhankuta", "Dhanusa", "Dolakha", "Dolpa", "Doti", "Eastern Rukum", "Gorkha", 
+    "Gulmi", "Humla", "Ilam", "Jajarkot", "Jhapa", "Jumla", "Kailali", "Kalikot", "Kanchanpur", 
+    "Kapilvastu", "Kaski", "Kathmandu", "Kavrepalanchok", "Khotang", "Lalitpur", "Lamjung", 
+    "Mahottari", "Makwanpur", "Manang", "Morang", "Mugu", "Mustang", "Myagdi", "Nawalparasi East", 
+    "Nawalparasi West", "Nuwakot", "Okhaldhunga", "Palpa", "Panchthar", "Parasi", "Parbat", 
+    "Parsa", "Pyuthan", "Ramechhap", "Rasuwa", "Rautahat", "Rolpa", "Rupandehi", "Salyan", 
+    "Sankhuwasabha", "Saptari", "Sarlahi", "Sindhuli", "Sindhupalchok", "Siraha", "Solukhumbu", 
+    "Sunsari", "Surkhet", "Syangja", "Tanahun", "Taplejung", "Terhathum", "Udayapur", "Western Rukum"
+  ];
+
+  // Comprehensive list of interests
+  const allInterests = [
+    'hiking', 'trekking', 'mountaineering', 'travel', 'photography', 'cooking', 'baking', 
+    'reading', 'writing', 'poetry', 'music', 'singing', 'dancing', 'yoga', 'meditation', 
+    'fitness', 'gym', 'sports', 'football', 'cricket', 'volleyball', 'badminton', 'swimming',
+    'gardening', 'farming', 'fishing', 'camping', 'adventure', 'movies', 'theater', 'art', 
+    'painting', 'drawing', 'crafts', 'handicrafts', 'pottery', 'sculpture', 'history', 'culture',
+    'traditions', 'festivals', 'religion', 'spirituality', 'philosophy', 'education', 'learning',
+    'languages', 'technology', 'coding', 'gaming', 'anime', 'comics', 'books', 'literature',
+    'food', 'restaurants', 'street food', 'traditional food', 'tea', 'coffee', 'wine', 'beer',
+    'animals', 'pets', 'wildlife', 'nature', 'birds', 'conservation', 'environment', 'sustainability',
+    'volunteering', 'social work', 'community service', 'politics', 'current affairs', 'news',
+    'business', 'entrepreneurship', 'finance', 'investing', 'fashion', 'shopping', 'design',
+    'architecture', 'interior design', 'cars', 'motorcycles', 'bicycles', 'aviation', 'space',
+    'science', 'mathematics', 'astronomy', 'physics', 'chemistry', 'biology', 'medicine', 'health',
+    'nutrition', 'wellness', 'beauty', 'skincare', 'makeup', 'hair', 'fashion', 'style', 'accessories'
+  ];
+
+  // Mock data for Nepali dating profiles with districts and expanded interests including Shreedhar Neupane
+  const profiles = [
+    {
+      id: 1,
+      name: 'Sunita Sharma',
+      age: 28,
+      location: 'Kathmandu',
+      interests: ['hiking', 'cooking', 'reading', 'photography', 'travel', 'yoga'],
+      bio: 'Adventure seeker who loves exploring Nepal\'s beautiful trails and trying new recipes. Passionate about photography and capturing life\'s beautiful moments.',
+      image: 'https://placehold.co/300x400/4f46e5/ffffff?text=Sunita',
+      verified: true,
+      online: true
+    },
+    {
+      id: 2,
+      name: 'Raj Thapa',
+      age: 32,
+      location: 'Kaski',
+      interests: ['photography', 'travel', 'music', 'trekking', 'mountaineering', 'nature'],
+      bio: 'Professional photographer capturing Nepal\'s stunning landscapes and cultural heritage. Love trekking in the Himalayas and listening to traditional Nepali music.',
+      image: 'https://placehold.co/300x400/059669/ffffff?text=Raj',
+      verified: true,
+      online: false
+    },
+    {
+      id: 3,
+      name: 'Priya Gurung',
+      age: 26,
+      location: 'Morang',
+      interests: ['dancing', 'yoga', 'movies', 'art', 'painting', 'festivals'],
+      bio: 'Traditional and modern dance enthusiast looking for someone who appreciates Nepali culture. Love celebrating festivals and creating art that tells stories.',
+      image: 'https://placehold.co/300x400/dc2626/ffffff?text=Priya',
+      verified: false,
+      online: true
+    },
+    {
+      id: 4,
+      name: 'Bikash Rai',
+      age: 30,
+      location: 'Bhaktapur',
+      interests: ['trekking', 'history', 'food', 'culture', 'traditions', 'photography'],
+      bio: 'History buff and food lover exploring ancient temples and local cuisine across Nepal. Deeply connected to our rich cultural heritage and traditions.',
+      image: 'https://placehold.co/300x400/7c3aed/ffffff?text=Bikash',
+      verified: true,
+      online: true
+    },
+    {
+      id: 5,
+      name: 'Anjali KC',
+      age: 29,
+      location: 'Lalitpur',
+      interests: ['art', 'meditation', 'travel', 'spirituality', 'philosophy', 'reading'],
+      bio: 'Artist and spiritual seeker looking for a meaningful connection rooted in Nepali values. Love exploring philosophical ideas and creating meaningful art.',
+      image: 'https://placehold.co/300x400/ec4899/ffffff?text=Anjali',
+      verified: true,
+      online: false
+    },
+    {
+      id: 6,
+      name: 'Suresh Adhikari',
+      age: 34,
+      location: 'Chitwan',
+      interests: ['wildlife', 'farming', 'music', 'conservation', 'nature', 'fishing'],
+      bio: 'Nature lover from the Terai region, passionate about conservation and traditional music. Enjoy farming and protecting our precious wildlife.',
+      image: 'https://placehold.co/300x400/0ea5e9/ffffff?text=Suresh',
+      verified: false,
+      online: true
+    },
+    {
+      id: 7,
+      name: 'Manisha Limbu',
+      age: 27,
+      location: 'Ilam',
+      interests: ['tea', 'gardening', 'reading', 'writing', 'poetry', 'nature'],
+      bio: 'Tea plantation owner from the beautiful hills of Ilam. Love writing poetry inspired by nature and the serene beauty of our eastern hills.',
+      image: 'https://placehold.co/300x400/f59e0b/ffffff?text=Manisha',
+      verified: true,
+      online: true
+    },
+    {
+      id: 8,
+      name: 'Deepak Magar',
+      age: 31,
+      location: 'Mustang',
+      interests: ['adventure', 'history', 'culture', 'photography', 'travel', 'mountaineering'],
+      bio: 'Adventure guide from the mystical Mustang region. Fascinated by ancient Tibetan culture and the unique landscapes of Upper Mustang.',
+      image: 'https://placehold.co/300x400/8b5cf6/ffffff?text=Deepak',
+      verified: true,
+      online: false
+    },
+    {
+      id: 9,
+      name: 'Shreedhar Neupane',
+      age: 25,
+      location: 'Kathmandu',
+      interests: ['coding', 'technology', 'reading', 'travel', 'photography', 'music'],
+      bio: 'Passionate software developer and tech enthusiast from Kathmandu. Love building meaningful applications and exploring new technologies. Looking for someone who shares similar interests and values.',
+      image: 'https://placehold.co/300x400/10b981/ffffff?text=Shreedhar',
+      verified: true,
+      online: true
+    }
+  ];
+
+  const filteredProfiles = profiles.filter(profile => {
+    const matchesSearch = profile.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
+                         profile.location.toLowerCase().includes(searchQuery.toLowerCase());
+    const matchesAge = !selectedFilters.age || 
+                      (profile.age >= parseInt(selectedFilters.age.split('-')[0]) && 
+                       profile.age <= parseInt(selectedFilters.age.split('-')[1]));
+    const matchesLocation = !selectedFilters.location || profile.location === selectedFilters.location;
+    
+    return matchesSearch && matchesAge && matchesLocation;
+  });
+
+  return (
+    <div className="min-h-screen bg-gradient-to-br from-pink-50 via-purple-50 to-indigo-100">
+      {/* Header */}
+      <header className="bg-white shadow-lg sticky top-0 z-50">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="flex justify-between items-center h-16">
+            <div className="flex items-center space-x-3">
+              <div className="w-10 h-10 bg-gradient-to-r from-pink-500 to-purple-600 rounded-full flex items-center justify-center">
+                <Heart className="w-6 h-6 text-white" />
+              </div>
+              <h1 className="text-2xl font-bold bg-gradient-to-r from-pink-600 to-purple-600 bg-clip-text text-transparent">
+                Nepali Hearts
+              </h1>
+            </div>
+            
+            <nav className="hidden md:flex space-x-8">
+              <button 
+                onClick={() => setActiveTab('discover')}
+                className={`flex items-center space-x-2 px-3 py-2 rounded-lg transition-colors ${
+                  activeTab === 'discover' ? 'bg-pink-100 text-pink-700' : 'text-gray-600 hover:text-pink-600'
+                }`}
+              >
+                <Sparkles className="w-4 h-4" />
+                <span>Discover</span>
+              </button>
+              <button 
+                onClick={() => setActiveTab('matches')}
+                className={`flex items-center space-x-2 px-3 py-2 rounded-lg transition-colors ${
+                  activeTab === 'matches' ? 'bg-pink-100 text-pink-700' : 'text-gray-600 hover:text-pink-600'
+                }`}
+              >
+                <Heart className="w-4 h-4" />
+                <span>Matches</span>
+              </button>
+              <button 
+                onClick={() => setActiveTab('messages')}
+                className={`flex items-center space-x-2 px-3 py-2 rounded-lg transition-colors ${
+                  activeTab === 'messages' ? 'bg-pink-100 text-pink-700' : 'text-gray-600 hover:text-pink-600'
+                }`}
+              >
+                <MessageCircle className="w-4 h-4" />
+                <span>Messages</span>
+              </button>
+            </nav>
+
+            <div className="flex items-center space-x-4">
+              <div className="w-8 h-8 bg-gradient-to-r from-purple-500 to-indigo-600 rounded-full flex items-center justify-center">
+                <User className="w-4 h-4 text-white" />
+              </div>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      {/* Hero Section */}
+      <section className="py-16 px-4 sm:px-6 lg:px-8">
+        <div className="max-w-4xl mx-auto text-center">
+          <h2 className="text-4xl md:text-6xl font-bold text-gray-900 mb-6">
+            Find Your Perfect Match in
+            <span className="block bg-gradient-to-r from-pink-600 to-purple-600 bg-clip-text text-transparent">
+              All 77 Districts of Nepal
+            </span>
+          </h2>
+          <p className="text-xl text-gray-600 mb-8 max-w-2xl mx-auto">
+            Connect with like-minded Nepali singles from every corner of our beautiful country, from the mountains to the Terai.
+          </p>
+          
+          {/* Search Bar */}
+          <div className="bg-white rounded-2xl shadow-xl p-6 max-w-2xl mx-auto">
+            <div className="flex flex-col md:flex-row gap-4">
+              <div className="flex-1 relative">
+                <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 w-5 h-5" />
+                <input
+                  type="text"
+                  placeholder="Search by name or district..."
+                  value={searchQuery}
+                  onChange={(e) => setSearchQuery(e.target.value)}
+                  className="w-full pl-10 pr-4 py-3 border border-gray-200 rounded-xl focus:ring-2 focus:ring-pink-500 focus:border-transparent"
+                />
+              </div>
+              <button className="bg-gradient-to-r from-pink-500 to-purple-600 text-white px-6 py-3 rounded-xl hover:from-pink-600 hover:to-purple-700 transition-all duration-300 flex items-center justify-center space-x-2">
+                <Filter className="w-5 h-5" />
+                <span>Filter</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Main Content */}
+      <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16">
+        {/* Filters */}
+        <div className="bg-white rounded-2xl shadow-lg p-6 mb-8">
+          <h3 className="text-lg font-semibold text-gray-900 mb-4">Filter Options</h3>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div>
+              <label className="block text-sm font-medium text-gray-700 mb-2">Age Range</label>
+              <select 
+                value={selectedFilters.age}
+                onChange={(e) => setSelectedFilters({...selectedFilters, age: e.target.value})}
+                className="w-full border border-gray-300 rounded-lg px-3 py-2 focus:ring-2 focus:ring-pink-500 focus:border-transparent"
+              >
+                <option value="">Any Age</option>
+                <option value="18-25">18-25</option>
+                <option value="26-35">26-35</option>
+                <option value="36-45">36-45</option>
+                <option value="46-60">46-60</option>
+              </select>
+            </div>
+            <div>
+              <label className="block text-sm font-medium text-gray-700 mb-2">District</label>
+              <select 
+                value={selectedFilters.location}
+                onChange={(e) => setSelectedFilters({...selectedFilters, location: e.target.value})}
+                className="w-full border border-gray-300 rounded-lg px-3 py-2 focus:ring-2 focus:ring-pink-500 focus:border-transparent"
+              >
+                <option value="">All Districts</option>
+                {allDistricts.map((district, index) => (
+                  <option key={index} value={district}>{district}</option>
+                ))}
+              </select>
+            </div>
+            <div>
+              <label className="block text-sm font-medium text-gray-700 mb-2">Interests</label>
+              <div className="flex flex-wrap gap-2 max-h-24 overflow-y-auto">
+                {allInterests.slice(0, 8).map((interest, index) => (
+                  <span key={index} className="px-2 py-1 bg-gray-100 rounded-full text-sm text-gray-600 whitespace-nowrap">
+                    {interest}
+                  </span>
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* Profiles Grid */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+          {filteredProfiles.map((profile) => (
+            <div key={profile.id} className="bg-white rounded-2xl shadow-lg overflow-hidden hover:shadow-xl transition-shadow duration-300">
+              <div className="relative">
+                <img 
+                  src={profile.image} 
+                  alt={profile.name}
+                  className="w-full h-64 object-cover"
+                />
+                <div className="absolute top-4 right-4 flex space-x-2">
+                  {profile.verified && (
+                    <div className="bg-blue-500 rounded-full p-1">
+                      <CheckCircle className="w-4 h-4 text-white" />
+                    </div>
+                  )}
+                  {profile.online && (
+                    <div className="w-3 h-3 bg-green-500 rounded-full border-2 border-white"></div>
+                  )}
+                </div>
+                <button className="absolute bottom-4 left-1/2 transform -translate-x-1/2 bg-gradient-to-r from-pink-500 to-purple-600 text-white px-6 py-2 rounded-full hover:from-pink-600 hover:to-purple-700 transition-all duration-300 flex items-center space-x-2">
+                  <Heart className="w-4 h-4" />
+                  <span>Like</span>
+                </button>
+              </div>
+              
+              <div className="p-4">
+                <div className="flex items-center justify-between mb-2">
+                  <h3 className="text-lg font-bold text-gray-900">{profile.name}</h3>
+                  <span className="text-pink-600 font-semibold">{profile.age}</span>
+                </div>
+                
+                <div className="flex items-center text-gray-600 mb-3">
+                  <MapPin className="w-4 h-4 mr-1" />
+                  <span>{profile.location}</span>
+                </div>
+                
+                <p className="text-gray-700 text-sm mb-3 line-clamp-2">{profile.bio}</p>
+                
+                <div className="flex flex-wrap gap-1 mb-4">
+                  {profile.interests.slice(0, 4).map((interest, index) => (
+                    <span key={index} className="px-2 py-1 bg-pink-100 text-pink-700 rounded-full text-xs whitespace-nowrap">
+                      {interest}
+                    </span>
+                  ))}
+                  {profile.interests.length > 4 && (
+                    <span className="px-2 py-1 bg-gray-100 text-gray-600 rounded-full text-xs">
+                      +{profile.interests.length - 4}
+                    </span>
+                  )}
+                </div>
+                
+                <button className="w-full bg-gradient-to-r from-purple-500 to-indigo-600 text-white py-2 rounded-lg hover:from-purple-600 hover:to-indigo-700 transition-all duration-300">
+                  View Profile
+                </button>
+              </div>
+            </div>
+          ))}
+        </div>
+
+        {filteredProfiles.length === 0 && (
+          <div className="text-center py-12">
+            <div className="w-24 h-24 bg-gray-100 rounded-full flex items-center justify-center mx-auto mb-4">
+              <Search className="w-12 h-12 text-gray-400" />
+            </div>
+            <h3 className="text-xl font-semibold text-gray-900 mb-2">No profiles found</h3>
+            <p className="text-gray-600">Try adjusting your search filters to find more matches.</p>
+          </div>
+        )}
+      </main>
+
+      {/* Footer */}
+      <footer className="bg-gray-900 text-white py-12">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
+            <div>
+              <div className="flex items-center space-x-3 mb-4">
+                <div className="w-8 h-8 bg-gradient-to-r from-pink-500 to-purple-600 rounded-full flex items-center justify-center">
+                  <Heart className="w-4 h-4 text-white" />
+                </div>
+                <span className="text-xl font-bold">Nepali Hearts</span>
+              </div>
+              <p className="text-gray-400">
+                Connecting Nepali singles with love, respect, and cultural values.
+              </p>
+            </div>
+            
+            <div>
+              <h4 className="font-semibold mb-4">Quick Links</h4>
+              <ul className="space-y-2 text-gray-400">
+                <li><a href="#" className="hover:text-white transition-colors">About Us</a></li>
+                <li><a href="#" className="hover:text-white transition-colors">How It Works</a></li>
+                <li><a href="#" className="hover:text-white transition-colors">Success Stories</a></li>
+                <li><a href="#" className="hover:text-white transition-colors">Safety Tips</a></li>
+              </ul>
+            </div>
+            
+            <div>
+              <h4 className="font-semibold mb-4">Support</h4>
+              <ul className="space-y-2 text-gray-400">
+                <li><a href="#" className="hover:text-white transition-colors">Help Center</a></li>
+                <li><a href="#" className="hover:text-white transition-colors">Privacy Policy</a></li>
+                <li><a href="#" className="hover:text-white transition-colors">Terms of Service</a></li>
+                <li><a href="#" className="hover:text-white transition-colors">FAQ</a></li>
+              </ul>
+            </div>
+            
+            <div>
+              <h4 className="font-semibold mb-4">Contact Us</h4>
+              <div className="space-y-3 text-gray-400">
+                <div className="flex items-center space-x-3">
+                  <Mail className="w-5 h-5 text-pink-400" />
+                  <span>neupaneshree3344@gmail.com</span>
+                </div>
+                <div className="flex items-center space-x-3">
+                  <Phone className="w-5 h-5 text-pink-400" />
+                  <span>+977-98XXXXXXX</span>
+                </div>
+                <div className="flex items-center space-x-3">
+                  <Map className="w-5 h-5 text-pink-400" />
+                  <span>Kathmandu, Nepal</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          
+          <div className="border-t border-gray-800 mt-8 pt-8 text-center text-gray-400">
+            <p>&copy; 2025 Nepali Hearts. All rights reserved.</p>
+            <p className="mt-2">Designed and Developed by Nyaupane Shreedhar</p>
+          </div>
+        </div>
+      </footer>
+    </div>
+  );
+};
+
+export default App;
